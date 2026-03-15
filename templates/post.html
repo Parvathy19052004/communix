@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — Communix{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <div class="row">
+    <div class="col-lg-8">
+
+      <!-- POST CARD -->
+      <div class="card post-detail-card mb-4">
+        <div class="card-body d-flex gap-3">
+          <!-- Votes -->
+          <div class="vote-col d-flex flex-column align-items-center">
+            <a href="{{ url_for('vote', post_id=post.id, value=1) }}" class="vote-btn">
+              <i class="bi bi-arrow-up-circle{% if user_vote == 1 %}-fill text-warning{% endif %} fs-4"></i>
+            </a>
+            <span class="vote-score fs-5">{{ post.upvotes - post.downvotes }}</span>
+            <a href="{{ url_for('vote', post_id=post.id, value=-1) }}" class="vote-btn">
+              <i class="bi bi-arrow-down-circle{% if user_vote == -1 %}-fill text-primary{% endif %} fs-4"></i>
+            </a>
+          </div>
+          <!-- Content -->
+          <div class="flex-grow-1">
+            <div class="post-meta small text-muted mb-2">
+              <a href="{{ url_for('community', slug=post.community_slug) }}" class="community-tag">
+                c/{{ post.community_name }}
+              </a>
+              &nbsp;•&nbsp;Posted by <strong>{{ post.username }}</strong>
+              &nbsp;•&nbsp;{{ post.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+            </div>
+            <h3 class="post-title mb-3">{{ post.title }}</h3>
+            {% if post.body %}
+            <div class="post-body">{{ post.body }}</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMENT FORM -->
+      {% if session.user_id %}
+      <div class="card mb-4">
+        <div class="card-body">
+          <h6 class="mb-3">Leave a Comment</h6>
+          <form method="POST" id="comment-form">
+            <div class="mb-3">
+              <textarea class="form-control" name="body" id="comment-body"
+                        rows="3" placeholder="What are your thoughts?"></textarea>
+              <div class="invalid-feedback">Comment cannot be empty.</div>
+            </div>
+            <button type="submit" class="btn btn-warning text-dark fw-semibold">
+              <i class="bi bi-send me-1"></i>Post Comment
+            </button>
+          </form>
+        </div>
+      </div>
+      {% else %}
+      <div class="alert alert-secondary">
+        <a href="{{ url_for('login') }}">Log in</a> or <a href="{{ url_for('register') }}">sign up</a> to leave a comment.
+      </div>
+      {% endif %}
+
+      <!-- COMMENTS LIST -->
+      <h5 class="text-muted mb-3"><i class="bi bi-chat-left-dots me-2"></i>{{ comments|length }} Comments</h5>
+      {% for comment in comments %}
+      <div class="card comment-card mb-2">
+        <div class="card-body py-2 px-3">
+          <div class="small text-muted mb-1">
+            <strong>{{ comment.username }}</strong>
+            &nbsp;•&nbsp;{{ comment.created_at.strftime('%b %d, %Y') }}
+          </div>
+          <p class="mb-0">{{ comment.body }}</p>
+        </div>
+      </div>
+      {% else %}
+      <p class="text-muted">No comments yet. Be the first!</p>
+      {% endfor %}
+
+    </div>
+
+    <div class="col-lg-4">
+      {% include '_sidebar.html' %}
+    </div>
+  </div>
+</div>
+{% endblock %}

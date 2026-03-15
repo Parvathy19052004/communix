@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — Communix{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width:460px">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h4 class="text-center mb-4 fw-bold">
+        <i class="bi bi-fire text-warning me-2"></i>Join Communix
+      </h4>
+      <form method="POST" id="register-form" novalidate>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" name="username" id="reg-username"
+                 placeholder="Choose a username" minlength="3" maxlength="50" required>
+          <div class="invalid-feedback" id="username-err">
+            Username must be at least 3 characters.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+          <input type="email" class="form-control" name="email" id="reg-email"
+                 placeholder="you@example.com" required>
+          <div class="invalid-feedback">Please enter a valid email.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <input type="password" class="form-control" name="password" id="reg-password"
+                   placeholder="Min. 8 characters" minlength="8" required>
+            <button class="btn btn-outline-secondary toggle-pw" type="button" tabindex="-1">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          <!-- Password strength bar -->
+          <div class="progress mt-2" style="height:4px">
+            <div class="progress-bar" id="pw-strength-bar" role="progressbar" style="width:0%"></div>
+          </div>
+          <div class="form-text" id="pw-strength-label">Enter a password</div>
+          <div class="invalid-feedback">Password must be at least 8 characters.</div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Confirm Password <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" name="confirm" id="reg-confirm"
+                 placeholder="Repeat password" required>
+          <div class="invalid-feedback" id="confirm-err">Passwords do not match.</div>
+        </div>
+
+        <button type="submit" class="btn btn-warning text-dark fw-semibold w-100">Create Account</button>
+      </form>
+      <hr class="my-3">
+      <p class="text-center text-muted small mb-0">
+        Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!-- Sidebar: communities list + welcome card -->
+<div class="card mb-3">
+  <div class="card-header fw-semibold py-2">
+    <i class="bi bi-grid-fill me-2 text-warning"></i>Communities
+  </div>
+  <div class="list-group list-group-flush">
+    {% for c in communities %}
+    <a href="{{ url_for('community', slug=c.slug) }}"
+       class="list-group-item list-group-item-action py-2 small">
+      <strong>c/{{ c.name }}</strong>
+      {% if c.description %}
+      <div class="text-muted" style="font-size:.78rem">{{ c.description[:60] }}…</div>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% if not session.user_id %}
+<div class="card">
+  <div class="card-body text-center py-4">
+    <i class="bi bi-people display-6 text-warning mb-2 d-block"></i>
+    <p class="small text-muted mb-3">Join Communix to post, vote, and comment.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-warning text-dark fw-semibold btn-sm w-100 mb-2">Sign Up</a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-sm w-100">Log In</a>
+  </div>
+</div>
+{% else %}
+<div class="card">
+  <div class="card-body py-3 text-center">
+    <p class="small text-muted mb-2">Logged in as <strong>{{ session.username }}</strong></p>
+    <a href="{{ url_for('submit') }}" class="btn btn-warning text-dark fw-semibold btn-sm w-100">
+      <i class="bi bi-plus-lg me-1"></i>New Post
+    </a>
+  </div>
+</div>
+{% endif %}

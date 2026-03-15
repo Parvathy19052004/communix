@@ -1,0 +1,180 @@
+/* ===================================================
+   Communix — Custom Styles
+   (Bootstrap overrides + minimal custom rules only)
+=================================================== */
+
+/* --- Root vars --- */
+:root {
+  --cx-dark:    #0d1117;
+  --cx-surface: #161b22;
+  --cx-border:  #30363d;
+  --cx-accent:  #f0a500;
+  --cx-text:    #e6edf3;
+  --cx-muted:   #8b949e;
+}
+
+/* --- Global --- */
+body {
+  background-color: var(--cx-dark);
+  color: var(--cx-text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* --- Navbar --- */
+#main-nav {
+  background-color: var(--cx-surface) !important;
+  border-bottom: 1px solid var(--cx-border);
+}
+
+/* --- Cards --- */
+.card {
+  background-color: var(--cx-surface);
+  border: 1px solid var(--cx-border);
+  border-radius: 8px;
+  transition: border-color .15s;
+}
+.card:hover { border-color: #58a6ff40; }
+
+/* --- Post card --- */
+.post-card { cursor: default; }
+.post-card:hover { border-color: var(--cx-accent) !important; }
+
+.post-title a {
+  color: var(--cx-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.post-title a:hover { color: var(--cx-accent); }
+
+.post-meta { color: var(--cx-muted); }
+.post-preview { color: var(--cx-muted); font-size: .875rem; }
+.post-body { line-height: 1.7; white-space: pre-wrap; }
+
+/* --- Community tag --- */
+.community-tag {
+  color: var(--cx-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.community-tag:hover { text-decoration: underline; }
+
+/* --- Vote column --- */
+.vote-col { min-width: 36px; }
+
+.vote-btn {
+  color: var(--cx-muted);
+  font-size: 1.1rem;
+  text-decoration: none;
+  line-height: 1;
+  transition: color .1s, transform .1s;
+}
+.vote-btn:hover { color: var(--cx-accent); transform: scale(1.2); }
+
+.vote-score {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--cx-text);
+  line-height: 1.8;
+}
+
+/* --- Community banner --- */
+.community-banner {
+  background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+  border-bottom: 1px solid var(--cx-border);
+}
+
+/* --- Comment card --- */
+.comment-card {
+  background-color: #1c2128;
+  border-color: var(--cx-border);
+}
+.comment-card:hover { border-color: #58a6ff40; }
+
+/* --- Forms --- */
+.form-control,
+.form-select {
+  background-color: #0d1117;
+  border-color: var(--cx-border);
+  color: var(--cx-text);
+}
+.form-control:focus,
+.form-select:focus {
+  background-color: #0d1117;
+  border-color: var(--cx-accent);
+  color: var(--cx-text);
+  box-shadow: 0 0 0 0.2rem rgba(240,165,0,.2);
+}
+.form-control::placeholder { color: var(--cx-muted); }
+
+.input-group .btn-outline-secondary {
+  border-color: var(--cx-border);
+  color: var(--cx-muted);
+}
+.input-group .btn-outline-secondary:hover {
+  background-color: #21262d;
+  color: var(--cx-text);
+}
+
+/* --- List group (sidebar) --- */
+.list-group-item {
+  background-color: var(--cx-surface);
+  border-color: var(--cx-border);
+  color: var(--cx-text);
+}
+.list-group-item-action:hover {
+  background-color: #21262d;
+  color: var(--cx-accent);
+}
+
+/* --- Dropdown (dark) --- */
+.dropdown-menu-dark {
+  background-color: var(--cx-surface);
+  border-color: var(--cx-border);
+}
+
+/* --- Alerts --- */
+.alert-success  { background-color: #1a3a2a; border-color: #238636; color: #56d364; }
+.alert-danger   { background-color: #3d1a1a; border-color: #da3633; color: #f85149; }
+.alert-warning  { background-color: #3d2e0a; border-color: #9e6a03; color: #e3b341; }
+.alert-info     { background-color: #0d2a3d; border-color: #1f6feb; color: #79c0ff; }
+.alert-secondary{ background-color: #161b22; border-color: #30363d; color: #8b949e; }
+
+/* --- Button overrides --- */
+.btn-warning  { background-color: var(--cx-accent); border-color: var(--cx-accent); }
+.btn-warning:hover { background-color: #d4900a; }
+
+.btn-outline-secondary {
+  color: var(--cx-muted);
+  border-color: var(--cx-border);
+}
+.btn-outline-secondary:hover {
+  background-color: #21262d;
+  color: var(--cx-text);
+  border-color: var(--cx-muted);
+}
+
+/* --- Card header --- */
+.card-header {
+  background-color: #21262d;
+  border-bottom: 1px solid var(--cx-border);
+  color: var(--cx-text);
+}
+
+/* --- Footer --- */
+.footer {
+  background-color: var(--cx-surface);
+  border-top: 1px solid var(--cx-border);
+}
+
+/* --- Password strength bar colors --- */
+#pw-strength-bar.weak   { background-color: #f85149; }
+#pw-strength-bar.medium { background-color: #e3b341; }
+#pw-strength-bar.strong { background-color: #56d364; }
+
+/* --- Progress bar background --- */
+.progress { background-color: var(--cx-border); }
+
+/* --- Scrollbar (webkit) --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cx-dark); }
+::-webkit-scrollbar-thumb { background: var(--cx-border); border-radius: 3px; }
